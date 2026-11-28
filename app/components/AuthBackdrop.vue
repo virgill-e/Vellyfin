@@ -16,7 +16,7 @@ watch(src, () => {
 </script>
 
 <template>
-  <div class="relative min-h-screen overflow-hidden bg-black">
+  <div class="relative flex min-h-screen flex-col overflow-hidden bg-black">
     <img
       v-if="src && !failed"
       :src="src"
@@ -34,7 +34,7 @@ watch(src, () => {
       <AppLogo size="lg" />
     </header>
 
-    <div class="relative z-10 flex min-h-[calc(100vh-96px)] items-center justify-center px-4 pb-16">
+    <div class="relative z-10 flex flex-1 items-center justify-center px-4 pb-16">
       <slot />
     </div>
   </div>
