@@ -68,4 +68,14 @@ describe("uniqueBySeries", () => {
     ];
     expect(uniqueBySeries(items).map((i) => i.Id)).toEqual(["np", "got", "film", "ep2"]);
   });
+
+  it("regroupe les entrées d'une même série aux identifiants différents", () => {
+    const items: BaseItemDto[] = [
+      { Id: "got-s1", Type: "Series", Name: "Game of Thrones" },
+      { Id: "got-s2", Type: "Series", Name: "Game of Thrones" },
+      { Id: "ep", Type: "Episode", SeriesId: "got-s3", SeriesName: "Game of Thrones" },
+      { Id: "film", Type: "Movie", Name: "Game of Thrones" },
+    ];
+    expect(uniqueBySeries(items).map((i) => i.Id)).toEqual(["got-s1", "film"]);
+  });
 });

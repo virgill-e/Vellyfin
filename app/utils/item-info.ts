@@ -73,16 +73,27 @@ export function peopleOf(item: BaseItemDto | null, type: string): BaseItemPerson
 }
 
 /**
- * Derniers ajouts sans doublon : Jellyfin regroupe les épisodes par saison, donc
- * une série dont plusieurs saisons sont récentes revient plusieurs fois. On garde
- * sa première apparition (la plus récente), qu'il s'agisse de la série ou d'un épisode.
+ * Derniers ajouts sans doublon : une même série peut revenir plusieurs fois
+ * (épisodes regroupés par saison, ou une entrée série par saison avec des
+ * identifiants différents). On garde sa première apparition, la plus récente,
+ * en reconnaissant la série par son identifiant ou par son titre.
  */
 export function uniqueBySeries(items: BaseItemDto[]): BaseItemDto[] {
   const seen = new Set<string>();
   return items.filter((item) => {
-    const key = (item.Type === "Episode" || item.Type === "Season" ? item.SeriesId : null) ?? item.Id;
-    if (!key || seen.has(key)) return false;
-    seen.add(key);
+    const keys = seriesKeys(item);
+    if (keys.length === 0 || keys.some((key) => seen.has(key))) return false;
+    keys.forEach((key) => seen.add(key));
     return true;
   });
+}
+
+function seriesKeys(item: BaseItemDto): string[] {
+  const inSeries = item.Type === "Episode" || item.Type === "Season";
+  const id = (inSeries ? item.SeriesId : null) ?? item.Id;
+  const title = inSeries ? item.SeriesName : item.Type === "Series" ? item.Name : null;
+  const keys: string[] = [];
+  if (id) keys.push(`id:${id}`);
+  if (title) keys.push(`serie:${title.trim().toLowerCase()}`);
+  return keys;
 }
