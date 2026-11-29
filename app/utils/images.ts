@@ -6,6 +6,14 @@ export function posterUrl(base: string, item: BaseItemDto, width = 300): string 
   return tag ? `${base}/Items/${item.Id}/Images/Primary?maxWidth=${width}&tag=${tag}` : undefined;
 }
 
+/** Affiche verticale : celle de la série pour un épisode (son image est au format 16:9). */
+export function portraitUrl(base: string, item: BaseItemDto, width = 300): string | undefined {
+  if (item.Type === "Episode" && item.SeriesId && item.SeriesPrimaryImageTag) {
+    return `${base}/Items/${item.SeriesId}/Images/Primary?maxWidth=${width}&tag=${item.SeriesPrimaryImageTag}`;
+  }
+  return posterUrl(base, item, width);
+}
+
 /** Vignette d'une médiathèque (image principale de la vue, au format 16:9). */
 export function libraryImageUrl(base: string, view: BaseItemDto, width = 640): string | undefined {
   return posterUrl(base, view, width);

@@ -12,7 +12,8 @@ const libraries = useLibrariesStore();
 const resume = ref<BaseItemDto[]>([]);
 const nextUp = ref<BaseItemDto[]>([]);
 const movies = ref<BaseItemDto[]>([]);
-const shows = ref<BaseItemDto[]>([]);
+/** Derniers ajouts toutes médiathèques : films, et nouveaux épisodes regroupés par série. */
+const latest = ref<BaseItemDto[]>([]);
 const error = ref("");
 const loading = ref(true);
 
@@ -28,7 +29,7 @@ onMounted(async () => {
 
   const library = getLibraryApi(api);
   try {
-    const [resumeRes, nextUpRes, moviesRes, showsRes] = await Promise.all([
+    const [resumeRes, nextUpRes, moviesRes, latestRes] = await Promise.all([
       library.getItems({
         userId,
         includeItemTypes: ["Movie", "Episode"],
@@ -47,21 +48,19 @@ onMounted(async () => {
         sortBy: ["DateCreated"],
         sortOrder: ["Descending"],
         fields: ["Overview"],
-        limit: 30,
+        limit: 12,
       }),
-      library.getItems({
+      library.getLatestMedia({
         userId,
-        includeItemTypes: ["Series"],
-        recursive: true,
-        sortBy: ["DateLastContentAdded"],
-        sortOrder: ["Descending"],
-        limit: 30,
+        includeItemTypes: ["Movie", "Episode"],
+        groupItems: true,
+        limit: 40,
       }),
     ]);
     resume.value = resumeRes.data.Items ?? [];
     nextUp.value = nextUpRes.data.Items ?? [];
     movies.value = moviesRes.data.Items ?? [];
-    shows.value = showsRes.data.Items ?? [];
+    latest.value = latestRes.data;
   } catch {
     error.value = "Impossible de joindre le serveur. Tes téléchargements restent disponibles.";
   } finally {
@@ -90,8 +89,7 @@ function showError(message: string) {
       <MediaRow title="Reprendre la lecture" :items="resume" landscape @error="showError" />
       <MediaRow title="À suivre" :items="nextUp" landscape @error="showError" />
       <LibraryRow />
-      <MediaRow title="Films ajoutés récemment" :items="movies" @error="showError" />
-      <MediaRow title="Séries mises à jour" :items="shows" @error="showError" />
+      <MediaRow title="Ajoutés récemment" :items="latest" @error="showError" />
     </div>
 
     <p v-if="loading" class="px-12 text-zinc-500">Chargement…</p>

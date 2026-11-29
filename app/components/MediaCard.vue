@@ -3,7 +3,7 @@
 // (rien ne déborde de la rangée), progression de lecture et badge hors ligne.
 // Une série ouvre sa fiche ; films et épisodes se lisent ou se téléchargent.
 import type { BaseItemDto } from "@jellyfin/sdk/lib/generated-client/models";
-import { posterUrl, thumbUrl } from "~/utils/images";
+import { portraitUrl, thumbUrl } from "~/utils/images";
 
 const props = defineProps<{ item: BaseItemDto; landscape?: boolean; fluid?: boolean }>();
 defineEmits<{ error: [message: string] }>();
@@ -17,7 +17,7 @@ const target = computed(() => (isSeries.value ? `/series/${props.item.Id}` : `/i
 const image = computed(() => {
   const base = session.api?.basePath;
   if (!base) return undefined;
-  return props.landscape ? thumbUrl(base, props.item) : posterUrl(base, props.item);
+  return props.landscape ? thumbUrl(base, props.item) : portraitUrl(base, props.item);
 });
 const status = computed(() => (props.item.Id ? downloads.statusOf(props.item.Id) : null));
 const downloadImage = computed(() => (session.api ? thumbUrl(session.api.basePath, props.item) : undefined));
