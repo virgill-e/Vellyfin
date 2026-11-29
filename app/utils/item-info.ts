@@ -71,3 +71,18 @@ const ISO639_2B: Record<string, string> = {
 export function peopleOf(item: BaseItemDto | null, type: string): BaseItemPerson[] {
   return (item?.People ?? []).filter((p) => p.Type === type);
 }
+
+/**
+ * Derniers ajouts sans doublon : Jellyfin regroupe les épisodes par saison, donc
+ * une série dont plusieurs saisons sont récentes revient plusieurs fois. On garde
+ * sa première apparition (la plus récente), qu'il s'agisse de la série ou d'un épisode.
+ */
+export function uniqueBySeries(items: BaseItemDto[]): BaseItemDto[] {
+  const seen = new Set<string>();
+  return items.filter((item) => {
+    const key = (item.Type === "Episode" || item.Type === "Season" ? item.SeriesId : null) ?? item.Id;
+    if (!key || seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}

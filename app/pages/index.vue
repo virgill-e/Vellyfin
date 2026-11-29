@@ -54,13 +54,13 @@ onMounted(async () => {
         userId,
         includeItemTypes: ["Movie", "Episode"],
         groupItems: true,
-        limit: 40,
+        limit: 60,
       }),
     ]);
     resume.value = resumeRes.data.Items ?? [];
     nextUp.value = nextUpRes.data.Items ?? [];
     movies.value = moviesRes.data.Items ?? [];
-    latest.value = latestRes.data;
+    latest.value = uniqueBySeries(latestRes.data);
   } catch {
     error.value = "Impossible de joindre le serveur. Tes téléchargements restent disponibles.";
   } finally {

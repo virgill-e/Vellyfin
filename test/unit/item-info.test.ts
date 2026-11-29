@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { BaseItemDto, MediaStream } from "@jellyfin/sdk/lib/generated-client/models";
-import { endsAt, formatRuntime, languageName, peopleOf, streamLanguages } from "../../app/utils/item-info";
+import { endsAt, formatRuntime, languageName, peopleOf, streamLanguages, uniqueBySeries } from "../../app/utils/item-info";
 import { toTicks } from "../../app/utils/progress";
 
 describe("formatRuntime", () => {
@@ -53,5 +53,19 @@ describe("peopleOf", () => {
     const item = { People: [{ Name: "A", Type: "Director" }, { Name: "B", Type: "Actor" }] } as BaseItemDto;
     expect(peopleOf(item, "Director").map((p) => p.Name)).toEqual(["A"]);
     expect(peopleOf(null, "Actor")).toEqual([]);
+  });
+});
+
+describe("uniqueBySeries", () => {
+  it("ne garde qu'une entrée par série, la plus récente", () => {
+    const items: BaseItemDto[] = [
+      { Id: "np", Type: "Series" },
+      { Id: "got", Type: "Series" },
+      { Id: "got", Type: "Series" },
+      { Id: "ep", Type: "Episode", SeriesId: "got" },
+      { Id: "film", Type: "Movie" },
+      { Id: "ep2", Type: "Episode", SeriesId: "autre" },
+    ];
+    expect(uniqueBySeries(items).map((i) => i.Id)).toEqual(["np", "got", "film", "ep2"]);
   });
 });
