@@ -15,8 +15,13 @@ permissions:
   contents: write
 
 jobs:
+  # Les installeurs ne sont produits que si les parcours essentiels passent.
+  e2e:
+    uses: ./.github/workflows/e2e.yml
+
   build:
     name: Build (${{ matrix.name }})
+    needs: e2e
     strategy:
       fail-fast: false
       matrix:

@@ -7,7 +7,7 @@ const percent = computed(() => (total.value ? Math.min(100, Math.round((received
 </script>
 
 <template>
-  <main class="fixed inset-0 grid place-items-center bg-surface">
+  <main class="fixed inset-0 grid place-items-center bg-surface" data-update-gate>
     <div class="flex w-80 flex-col items-center gap-6 text-center" role="status" aria-live="polite">
       <AppLogo />
       <template v-if="phase === 'checking'">

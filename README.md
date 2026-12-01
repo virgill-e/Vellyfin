@@ -78,6 +78,14 @@ Vérifications :
 pnpm test && pnpm typecheck && (cd src-tauri && cargo test && cargo clippy)
 ```
 
+Tests d'écrans (parcours essentiels sur le build de production, Tauri et Jellyfin simulés) :
+
+```bash
+pnpm generate && pnpm test:e2e
+```
+
+Avant chaque publication : [docs/verification-publication.md](docs/verification-publication.md).
+
 ## Installeurs
 
 Les installeurs macOS (`.dmg`) et Windows (`.exe`) sont sur la page [Releases](https://github.com/virgill-e/Vellyfin/releases). Ils ne sont pas signés par Apple ni Microsoft : voir [Installer Vellyfin](#installer-vellyfin-pas-à-pas). Une fois installée, l'app se met à jour automatiquement ([ADR-003](docs/adr/003-mise-a-jour.md)).

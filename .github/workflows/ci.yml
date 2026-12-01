@@ -32,6 +32,9 @@ jobs:
       - run: pnpm test
       - run: pnpm typecheck
 
+  e2e:
+    uses: ./.github/workflows/e2e.yml
+
   rust:
     name: Rust (macOS)
     runs-on: macos-latest
