@@ -31,6 +31,6 @@ watch(
     <NuxtPage />
     <DownloadDialog />
   </template>
-  <Snowfall v-if="snow" />
   <UpdateGate v-else />
+  <Snowfall v-if="snow" />
 </template>
