@@ -5,6 +5,9 @@ const { phase } = useUpdater();
 const ready = computed(() => phase.value === "ready");
 const connectivity = useConnectivityStore();
 const session = useSessionStore();
+const route = useRoute();
+/** Neige pendant les fêtes, sauf pendant la lecture. */
+const snow = computed(() => isHolidaySeason(new Date()) && !route.path.startsWith("/play/"));
 
 watch(ready, (value) => value && useProgressStore().startSync(), { immediate: true });
 
@@ -28,5 +31,6 @@ watch(
     <NuxtPage />
     <DownloadDialog />
   </template>
+  <Snowfall v-if="snow" />
   <UpdateGate v-else />
 </template>
