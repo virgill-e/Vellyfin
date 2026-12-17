@@ -92,7 +92,7 @@ defineEmits<{
             step="0.05"
             :value="muted ? 0 : volume"
             aria-label="Volume"
-            class="w-0 accent-white opacity-0 transition-all duration-200 group-hover/volume:ml-1 group-hover/volume:w-24 group-hover/volume:opacity-100 focus:ml-1 focus:w-24 focus:opacity-100"
+            class="w-0 accent-white opacity-0 transition-[width,margin,opacity] duration-200 group-hover/volume:ml-1 group-hover/volume:w-24 group-hover/volume:opacity-100 focus:ml-1 focus:w-24 focus:opacity-100"
             @input="$emit('volume', Number(($event.target as HTMLInputElement).value))"
           />
         </div>

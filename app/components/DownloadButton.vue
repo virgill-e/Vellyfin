@@ -68,7 +68,7 @@ async function onClick() {
   </button>
   <button
     v-else
-    class="grid size-11 place-items-center rounded-full border-2 border-white/70 bg-black/40 text-white transition hover:scale-110 hover:border-white"
+    class="icon-button border-white/60 bg-black/40 text-white hover:border-white"
     :aria-label="label"
     :title="busy ? `${label} · voir les téléchargements` : label"
     @click.stop="onClick"

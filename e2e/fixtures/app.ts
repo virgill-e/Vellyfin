@@ -18,11 +18,12 @@ export interface AppOptions {
 }
 
 const MEDIA = join(import.meta.dirname, "..", "media");
-/** PNG 1×1 gris, pour toutes les images. */
-const PIXEL = Buffer.from(
-  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mN89+7dfwAJ4gPdKsk4UQAAAABJRU5ErkJggg==",
-  "base64",
-);
+/** Images de remplacement (dégradés) : affiche, fond, vignette d'épisode. */
+function image(type: string | undefined | null, kind: string): Response {
+  const file = kind === "Backdrop" ? "backdrop.jpg" : type === "Episode" ? "thumb.jpg" : "poster.jpg";
+  return new Response(readFileSync(join(MEDIA, "images", file)), { headers: { "Content-Type": "image/jpeg" } });
+}
+
 
 export class App {
   /** Requêtes que le serveur simulé ne sait pas traiter (à ajouter dans `answer`). */
@@ -91,7 +92,8 @@ export class App {
     const list = (items: unknown[]) => ({ Items: items, TotalRecordCount: items.length, StartIndex: 0 });
     let m: RegExpMatchArray | null;
 
-    if (/\/Images\/|^\/Branding\/Splashscreen$/.test(path)) return new Response(PIXEL, { headers: { "Content-Type": "image/png" } });
+    if ((m = path.match(/^\/Items\/([^/]+)\/Images\/(\w+)/))) return image(item(m[1]!)?.Type, m[2]!);
+    if (/\/Images\/|^\/Branding\/Splashscreen$/.test(path)) return image(undefined, "Backdrop");
     if ((m = path.match(/^\/videos\/[^/]+\/([\w.]+)$/))) {
       const file = m[1]!;
       const type = file.endsWith(".m3u8") ? "application/vnd.apple.mpegurl" : "video/mp4";
@@ -157,12 +159,12 @@ export class App {
       }
       if (/^\/Sessions\/(Playing|Logout)/.test(path)) return new Response(null, { status: 204 });
       if (/^\/UserItems\/[^/]+\/UserData$/.test(path)) return {};
-      if (/^\/UserPlayedItems\//.test(path)) return {};
+      if (/^\/UserPlayedItems\//.test(path)) return { Played: true, PlayCount: 1, PlaybackPositionTicks: 0 };
     }
 
     if (method === "DELETE") {
       if (path === "/Videos/ActiveEncodings") return new Response(null, { status: 204 });
-      if (/^\/UserPlayedItems\//.test(path)) return {};
+      if (/^\/UserPlayedItems\//.test(path)) return { Played: false, PlayCount: 0, PlaybackPositionTicks: 0 };
     }
 
     return undefined;

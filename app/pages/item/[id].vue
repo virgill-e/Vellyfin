@@ -3,7 +3,6 @@
 // état « vu », distribution et titres similaires.
 import type { BaseItemDto } from "@jellyfin/sdk/lib/generated-client/models";
 import { getLibraryApi } from "@jellyfin/sdk/lib/utils/api/library-api";
-import { getUserDataApi } from "@jellyfin/sdk/lib/utils/api/user-data-api";
 import { backdropUrl, personImageUrl, thumbUrl } from "~/utils/images";
 import { endsAt, formatRuntime, peopleOf, streamLanguages } from "~/utils/item-info";
 import { formatClock, resumeSeconds } from "~/utils/progress";
@@ -15,7 +14,6 @@ const downloads = useDownloadsStore();
 const item = ref<BaseItemDto | null>(null);
 const similar = ref<BaseItemDto[]>([]);
 const error = ref("");
-const toggling = ref(false);
 
 const itemId = computed(() => String(route.params.id));
 const base = computed(() => session.api?.basePath ?? "");
@@ -89,25 +87,6 @@ onMounted(async () => {
   await downloads.init();
   await load(itemId.value);
 });
-
-async function togglePlayed() {
-  const api = session.api;
-  const userId = session.session?.userId;
-  const i = item.value;
-  if (!api || !userId || !i?.Id) return;
-  toggling.value = true;
-  try {
-    const userData = getUserDataApi(api);
-    const { data } = played.value
-      ? await userData.markUnplayedItem({ itemId: i.Id, userId })
-      : await userData.markPlayedItem({ itemId: i.Id, userId });
-    item.value = { ...i, UserData: data };
-  } catch {
-    error.value = "Impossible de modifier l'état « vu ».";
-  } finally {
-    toggling.value = false;
-  }
-}
 </script>
 
 <template>
@@ -127,7 +106,7 @@ async function togglePlayed() {
         >
           {{ item.SeriesName }}
         </NuxtLink>
-        <h1 class="text-4xl font-black leading-tight drop-shadow-lg md:text-6xl">{{ item.Name }}</h1>
+        <h1 class="text-4xl font-black leading-[1.05] drop-shadow-lg md:text-6xl">{{ item.Name }}</h1>
         <p v-if="episodeLabel" class="text-zinc-300">{{ episodeLabel }}</p>
         <p v-if="meta.length" class="flex flex-wrap gap-x-3 text-sm font-medium text-zinc-300">
           <span v-for="(m, i) in meta" :key="i">{{ m }}</span>
@@ -139,7 +118,7 @@ async function togglePlayed() {
           <div class="h-1 flex-1 overflow-hidden rounded-full bg-zinc-600/80">
             <div class="h-full bg-accent" :style="{ width: `${percent}%` }" />
           </div>
-          <span class="shrink-0">Il reste {{ remaining }}</span>
+          <span class="shrink-0 tabular-nums">Il reste {{ remaining }}</span>
         </div>
 
         <div class="mt-2 flex flex-wrap items-center gap-3">
@@ -157,19 +136,12 @@ async function togglePlayed() {
             :image-url="base ? thumbUrl(base, item) : undefined"
             @error="error = $event"
           />
-          <button
-            class="grid size-11 place-items-center rounded-full border-2 transition hover:scale-110"
-            :class="played ? 'border-white bg-white text-black' : 'border-white/70 bg-black/40 text-white hover:border-white'"
-            :aria-pressed="played"
-            :aria-label="played ? 'Marquer comme non vu' : 'Marquer comme vu'"
-            :title="played ? 'Vu · marquer comme non vu' : 'Marquer comme vu'"
-            :disabled="toggling"
-            @click="togglePlayed"
-          >
-            <svg viewBox="0 0 24 24" class="size-5 fill-none stroke-current stroke-[3]" aria-hidden="true">
-              <path d="m5 12 5 5 9-10" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </button>
+          <PlayedToggle
+            :item-id="item.Id!"
+            :played="played"
+            @update="item = { ...item, UserData: $event }"
+            @error="error = $event"
+          />
         </div>
       </div>
     </section>

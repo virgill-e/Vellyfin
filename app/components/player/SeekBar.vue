@@ -67,11 +67,11 @@ function onKey(event: KeyboardEvent) {
     @pointerup="onUp"
     @keydown="onKey"
   >
-    <div class="relative h-1 w-full rounded-full bg-white/25 transition-all group-hover/seek:h-1.5">
+    <div class="relative h-1 w-full rounded-full bg-white/25 transition-[height] duration-150 group-hover/seek:h-1.5">
       <div class="absolute inset-y-0 left-0 rounded-full bg-white/40" :style="{ width: `${pct(buffered)}%` }" />
       <div class="absolute inset-y-0 left-0 rounded-full bg-accent" :style="{ width: `${pct(shown)}%` }" />
       <div
-        class="absolute top-1/2 size-4 -translate-x-1/2 -translate-y-1/2 scale-0 rounded-full bg-accent transition group-hover/seek:scale-100"
+        class="absolute top-1/2 size-4 -translate-x-1/2 -translate-y-1/2 scale-0 rounded-full bg-accent transition-[scale] duration-150 group-hover/seek:scale-100"
         :class="dragging && 'scale-100'"
         :style="{ left: `${pct(shown)}%` }"
       />

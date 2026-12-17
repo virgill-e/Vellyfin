@@ -18,14 +18,14 @@ function image(view: (typeof libraries.items)[number]) {
         v-for="view in libraries.items"
         :key="view.Id"
         :to="`/library/${view.Id}`"
-        class="group relative aspect-video w-72 shrink-0 overflow-hidden rounded bg-surface-raised ring-white/80 transition hover:ring-2 md:w-80"
+        class="group relative aspect-video w-72 shrink-0 overflow-hidden rounded-md bg-surface-raised ring-white/80 transition-shadow duration-200 hover:ring-2 md:w-80"
       >
         <img
           v-if="image(view)"
           :src="image(view)"
           :alt="view.Name ?? ''"
           loading="lazy"
-          class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+          class="img-edge h-full w-full rounded-md object-cover transition-[scale] duration-300 ease-out motion-safe:group-hover:scale-105"
         />
         <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
         <span class="absolute bottom-3 left-4 text-xl font-bold drop-shadow">{{ view.Name }}</span>

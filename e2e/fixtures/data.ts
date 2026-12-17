@@ -52,7 +52,8 @@ export const SEASON: BaseItemDto = {
   UserData: { ...userData },
 };
 
-function episode(index: number): BaseItemDto {
+/** Épisode 1 vu, épisode 2 entamé (40 %), épisode 3 jamais lu. */
+function episode(index: number, state: Partial<typeof userData> & { PlayedPercentage?: number } = {}): BaseItemDto {
   return {
     Id: `episode-${index}`,
     Name: `Épisode ${index}`,
@@ -69,11 +70,15 @@ function episode(index: number): BaseItemDto {
     SeriesPrimaryImageTag: "p",
     ParentBackdropItemId: SERIES.Id,
     ParentBackdropImageTags: ["b"],
-    UserData: { ...userData },
+    UserData: { ...userData, ...state },
   };
 }
 
-export const EPISODES = [episode(1), episode(2)];
+export const EPISODES = [
+  episode(1, { Played: true, PlayCount: 1 }),
+  episode(2, { PlaybackPositionTicks: 2.4 * TICKS, PlayedPercentage: 40 }),
+  episode(3),
+];
 
 export const ITEMS: BaseItemDto[] = [MOVIE, SERIES, SEASON, ...EPISODES];
 

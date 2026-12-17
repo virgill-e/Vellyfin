@@ -17,7 +17,7 @@ const percent = computed(() => (total.value ? Math.min(100, Math.round((received
         <p class="text-lg font-semibold">Mise à jour vers Vellyfin {{ version }}</p>
         <div class="h-1.5 w-full overflow-hidden rounded-full bg-zinc-700">
           <div
-            class="h-full bg-accent transition-all"
+            class="h-full bg-accent transition-[width] duration-300"
             :class="phase === 'installing' || percent === null ? 'w-full animate-pulse' : ''"
             :style="phase === 'downloading' && percent !== null ? { width: `${percent}%` } : undefined"
           />

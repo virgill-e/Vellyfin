@@ -57,6 +57,27 @@ test.describe("fiches", () => {
     await expect(page.getByText("Épisode 1", { exact: false }).first()).toBeVisible();
     expect(app.unknownRequests).toEqual([]);
   });
+
+  test("les épisodes vus sont signalés et se marquent d'un clic", async ({ page, app }) => {
+    await app.goto("/series/series-1");
+    const rows = page.locator("[data-episodes] > li");
+    await expect(rows).toHaveCount(3);
+    await expect(page.getByText("1 / 3 vu")).toBeVisible();
+
+    // Épisode 1 vu : badge et bouton enfoncé ; épisode 2 entamé : « À suivre ».
+    await expect(rows.nth(0)).toHaveAttribute("data-played", "");
+    await expect(rows.nth(0).getByText("Vu", { exact: true })).toBeVisible();
+    await expect(rows.nth(0).getByRole("button", { name: /comme non vu/ })).toHaveAttribute("aria-pressed", "true");
+    await expect(rows.nth(1).getByText("À suivre")).toBeVisible();
+    await expect(rows.nth(1)).not.toHaveAttribute("data-played");
+
+    // Marquer l'épisode 3 comme vu met la liste et le compteur à jour.
+    await rows.nth(2).hover();
+    await rows.nth(2).getByRole("button", { name: /comme vu/ }).click();
+    await expect(rows.nth(2)).toHaveAttribute("data-played", "");
+    await expect(page.getByText("2 / 3 vus")).toBeVisible();
+    expect(app.unknownRequests).toEqual([]);
+  });
 });
 
 test.describe("lecture", () => {

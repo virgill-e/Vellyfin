@@ -92,7 +92,7 @@ const STATE_LABEL: Record<string, string> = {
       <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 class="text-3xl font-bold">Téléchargements</h1>
-          <p v-if="downloads.usage" class="mt-1 text-sm text-zinc-400">
+          <p v-if="downloads.usage" class="mt-1 text-sm tabular-nums text-zinc-400">
             {{ formatSize(downloads.usage.used) }} utilisés · {{ formatSize(downloads.usage.free) }} libres
           </p>
         </div>
@@ -130,7 +130,7 @@ const STATE_LABEL: Record<string, string> = {
             <div class="flex min-w-0 flex-1 flex-col justify-center gap-3">
               <div class="flex items-center justify-between gap-4">
                 <span class="truncate font-semibold">{{ entry.name }}</span>
-                <span class="shrink-0 text-sm text-zinc-400">
+                <span class="shrink-0 text-sm tabular-nums text-zinc-400">
                   {{ STATE_LABEL[downloads.statusOf(entry.itemId) ?? "queued"] }}
                   <template v-if="downloads.active[entry.itemId]?.total">
                     · {{ percent(downloads.active[entry.itemId]!.done, downloads.active[entry.itemId]!.total) }} %
@@ -140,7 +140,7 @@ const STATE_LABEL: Record<string, string> = {
               </div>
               <div class="h-1 overflow-hidden rounded-full bg-zinc-700">
                 <div
-                  class="h-full transition-all"
+                  class="h-full transition-[width] duration-300"
                   :class="entry.paused ? 'bg-zinc-400' : 'bg-accent'"
                   :style="{ width: `${(downloads.progressOf(entry.itemId) ?? 0) * 100}%` }"
                 />

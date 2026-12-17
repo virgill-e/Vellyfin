@@ -617,16 +617,16 @@ const supported = Object.entries(codecs)
     <div
       v-if="resumedAt > 0"
       role="status"
-      class="absolute bottom-32 left-6 flex items-center gap-4 rounded bg-black/80 px-4 py-3 text-sm shadow-lg"
+      class="absolute bottom-32 left-6 flex items-center gap-4 rounded-lg bg-black/85 py-2 pl-4 pr-2 text-sm shadow-lg ring-1 ring-white/10"
     >
-      Reprise à {{ formatClock(resumedAt) }}
-      <button class="btn-secondary py-1.5" @click="restart">Recommencer</button>
+      <span class="tabular-nums">Reprise à {{ formatClock(resumedAt) }}</span>
+      <button class="btn-secondary rounded-md px-4 py-1.5" @click="restart">Recommencer</button>
     </div>
 
     <!-- Passer l'intro / le récap -->
     <button
       v-if="skippable && !showNext"
-      class="absolute bottom-32 right-6 rounded border-2 border-white/80 bg-black/70 px-6 py-3 font-semibold transition hover:bg-white hover:text-black"
+      class="absolute bottom-32 right-6 rounded-md border-2 border-white/80 bg-black/70 px-6 py-3 font-semibold transition-[background-color,color,scale] duration-150 hover:bg-white hover:text-black motion-safe:active:scale-[0.97]"
       @click="seek(skippable.end)"
     >
       {{ skipLabel }}
@@ -639,15 +639,15 @@ const supported = Object.entries(codecs)
       role="status"
     >
       <p class="text-sm text-zinc-400">
-        Épisode suivant<template v-if="countdown !== null"> dans {{ countdown }} s</template>
+        Épisode suivant<template v-if="countdown !== null"> dans <span class="tabular-nums">{{ countdown }}</span> s</template>
       </p>
       <p class="font-semibold">S{{ next.ParentIndexNumber }}É{{ next.IndexNumber }} · {{ next.Name }}</p>
       <div class="flex gap-2">
-        <button class="btn-play flex-1 justify-center py-1.5" @click="playNext">
+        <button class="btn-play flex-1 justify-center rounded-md py-2" @click="playNext">
           <svg viewBox="0 0 24 24" class="size-5 fill-current" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg>
           Lire
         </button>
-        <button class="btn-ghost" @click="cancelNext">Masquer</button>
+        <button class="btn-ghost rounded-md" @click="cancelNext">Masquer</button>
       </div>
     </div>
   </main>

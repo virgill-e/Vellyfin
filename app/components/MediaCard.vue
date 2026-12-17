@@ -39,7 +39,7 @@ const width = computed(() => {
 <template>
   <article class="group shrink-0" :class="width">
     <div
-      class="relative overflow-hidden rounded bg-surface-raised ring-white/80 transition duration-200 group-hover:ring-2"
+      class="relative overflow-hidden rounded-md bg-surface-raised ring-white/80 transition-shadow duration-200 group-hover:ring-2"
       :class="landscape ? 'aspect-video' : 'aspect-[2/3]'"
     >
       <img
@@ -47,7 +47,7 @@ const width = computed(() => {
         :src="image"
         :alt="item.Name ?? ''"
         loading="lazy"
-        class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+        class="img-edge h-full w-full rounded-md object-cover transition-[scale] duration-300 ease-out motion-safe:group-hover:scale-105"
       />
       <span v-else class="absolute inset-0 grid place-items-center p-3 text-center text-sm text-zinc-400">
         {{ item.Name }}
@@ -62,18 +62,18 @@ const width = computed(() => {
       </span>
       <span
         v-else-if="unplayed > 0"
-        class="absolute right-1.5 top-1.5 min-w-6 rounded bg-accent px-1.5 py-0.5 text-center text-xs font-bold"
+        class="absolute right-1.5 top-1.5 min-w-6 rounded bg-accent px-1.5 py-0.5 text-center text-xs font-bold tabular-nums shadow-sm"
         :title="`${unplayed} épisode(s) non vu(s)`"
       >
         {{ unplayed }}
       </span>
       <span
         v-else-if="played"
-        class="absolute right-1.5 top-1.5 grid size-7 place-items-center rounded-full bg-black/75"
+        class="absolute right-1.5 top-1.5 grid size-7 place-items-center rounded-full bg-black/75 backdrop-blur-sm"
         title="Vu"
       >
         <svg viewBox="0 0 24 24" class="size-4 fill-none stroke-white stroke-[3]" aria-hidden="true">
-          <path d="m5 12 5 5 9-10" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="m5 12.5 4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
         <span class="sr-only">Vu</span>
       </span>
@@ -82,19 +82,19 @@ const width = computed(() => {
       <NuxtLink
         v-if="isSeries"
         :to="target"
-        class="absolute inset-0 grid place-items-center bg-black/55 text-sm font-semibold opacity-0 transition group-hover:opacity-100 focus:opacity-100"
+        class="absolute inset-0 grid place-items-center bg-black/55 text-sm font-semibold opacity-0 transition-opacity duration-150 group-hover:opacity-100 focus-visible:opacity-100"
         :aria-label="`Voir ${item.Name}`"
       >
         Voir la série
       </NuxtLink>
       <div
         v-else
-        class="absolute inset-0 flex items-center justify-center gap-3 bg-black/55 opacity-0 transition group-hover:opacity-100 group-focus-within:opacity-100"
+        class="absolute inset-0 flex items-center justify-center gap-3 bg-black/55 opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100"
       >
         <NuxtLink :to="target" class="absolute inset-0" :aria-label="`Voir la fiche de ${item.Name}`" />
         <NuxtLink
           :to="`/play/${item.Id}`"
-          class="relative grid size-11 place-items-center rounded-full bg-white text-black transition hover:scale-110"
+          class="relative grid size-11 place-items-center rounded-full bg-white text-black transition-[scale] duration-150 ease-out motion-safe:hover:scale-105 motion-safe:active:scale-95"
           aria-label="Lecture"
         >
           <svg viewBox="0 0 24 24" class="size-5 fill-current" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg>
@@ -113,7 +113,7 @@ const width = computed(() => {
       </div>
     </div>
 
-    <NuxtLink :to="target" class="mt-2 block truncate text-sm text-zinc-200 hover:text-white" :title="item.Name ?? ''">
+    <NuxtLink :to="target" class="mt-2 block truncate text-sm text-zinc-200 transition-colors hover:text-white" :title="item.Name ?? ''">
       {{ item.Name }}
     </NuxtLink>
     <p v-if="subtitle" class="truncate text-xs text-zinc-500">{{ subtitle }}</p>

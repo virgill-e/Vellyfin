@@ -71,7 +71,7 @@ function runtime(ticks?: number | null) {
         class="relative z-10 flex h-full max-w-2xl flex-col justify-end gap-4 px-6 pb-[18vh] sm:px-12"
         aria-live="polite"
       >
-        <h1 class="text-5xl font-black leading-none drop-shadow-lg md:text-6xl">{{ current.Name }}</h1>
+        <h1 class="text-5xl font-black leading-[0.95] drop-shadow-lg md:text-6xl">{{ current.Name }}</h1>
         <p v-if="meta" class="text-sm font-medium text-zinc-300">{{ meta }}</p>
         <p v-if="current.Overview" class="line-clamp-3 text-base text-zinc-100 drop-shadow md:text-lg">
           {{ current.Overview }}
@@ -101,7 +101,7 @@ function runtime(ticks?: number | null) {
     <!-- Indicateurs : un trait par film, cliquable, et pause / lecture -->
     <div v-if="items.length > 1" class="absolute bottom-[18vh] right-6 z-10 flex items-center gap-1.5 sm:right-12">
       <button
-        class="mr-2 grid size-7 place-items-center rounded-full border border-white/40 text-white/80 transition hover:border-white hover:text-white"
+        class="relative mr-2 grid size-7 place-items-center rounded-full border border-white/40 text-white/80 transition-[border-color,color] duration-150 before:absolute before:-inset-2 hover:border-white hover:text-white"
         :aria-label="paused ? 'Reprendre le défilement' : 'Mettre le défilement en pause'"
         @click="paused = !paused"
       >
@@ -111,7 +111,7 @@ function runtime(ticks?: number | null) {
       <button
         v-for="(item, i) in items"
         :key="item.Id"
-        class="h-1 rounded-full transition-all"
+        class="relative h-1 rounded-full transition-[width,background-color] duration-300 ease-out before:absolute before:-inset-y-4 before:inset-x-0"
         :class="i === index ? 'w-8 bg-white' : 'w-4 bg-white/40 hover:bg-white/70'"
         :aria-label="`Afficher ${item.Name}`"
         :aria-current="i === index"

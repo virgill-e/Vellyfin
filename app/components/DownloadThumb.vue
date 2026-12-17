@@ -14,8 +14,8 @@ watch(src, () => (failed.value = false));
 </script>
 
 <template>
-  <div class="relative aspect-video w-36 shrink-0 overflow-hidden rounded bg-surface-raised md:w-44">
-    <img v-if="src && !failed" :src="src" alt="" class="h-full w-full object-cover" @error="failed = true" />
+  <div class="relative aspect-video w-36 shrink-0 overflow-hidden rounded-md bg-surface-raised md:w-44">
+    <img v-if="src && !failed" :src="src" alt="" class="img-edge h-full w-full rounded-md object-cover" @error="failed = true" />
     <span v-else class="absolute inset-0 grid place-items-center text-2xl font-bold text-zinc-600">
       {{ name[0]?.toUpperCase() }}
     </span>
