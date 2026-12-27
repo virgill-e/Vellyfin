@@ -1,6 +1,6 @@
 [package]
 name = "vellyfin"
-version = "0.6.8"
+version = "0.6.9"
 description = "Client Jellyfin desktop avec lecture hors ligne"
 authors = ["Vellyfin contributors"]
 license = "MIT"
@@ -36,7 +36,8 @@ tempfile = "3"
 codegen-units = 1
 lto = true
 opt-level = 3
-panic = "abort"
+# Ne pas mettre panic = "abort" : wry doit pouvoir intercepter les exceptions de WebKit quand une
+# requête locale est annulée pendant la réponse, sinon l'app se ferme (lecture hors ligne, macOS).
 strip = true
 
 [target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
